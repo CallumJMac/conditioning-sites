@@ -1,7 +1,7 @@
-# Preregistration (AsPredicted format)
+# Preregistration: human evaluation of prompt removal in zero-shot voice cloning
 
-Answers to paste into https://aspredicted.org. Written 2026-11-22, before any
-main-study data were collected. A 5-person pilot (2026-11-22) was used only to
+Registered on OSF (questions follow the AsPredicted format). Written 2026-11-22
+and revised 2026-11-26, before any main-study data were collected. A 5-person pilot (2026-11-22) was used only to
 check timing and data flow and is excluded from all analyses.
 
 **1. Have any data been collected for this study already?**
