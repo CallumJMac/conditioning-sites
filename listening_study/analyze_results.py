@@ -67,8 +67,10 @@ def main() -> int:
     parser.add_argument("--config", required=True, type=Path)
     args = parser.parse_args()
 
-    submissions = load_submissions(args.results)
-    print(f"submissions: {len(submissions)}")
+    config = json.loads(args.config.read_text())
+    # Only this study version: earlier pilots wrote to the same sheet with other test IDs.
+    submissions = [item for item in load_submissions(args.results) if item.get("testId") == config["testId"]]
+    print(f"submissions: {len(submissions)} (test ID {config['testId']})")
     kept = [item for item in submissions if not item["screenedOut"]]
     print(f"excluded at headphone check: {len(submissions) - len(kept)}")
     kept_after_traps = [item for item in kept if trap_failures(item["responses"]) <= 1]
@@ -83,7 +85,6 @@ def main() -> int:
     if not final:
         return 0
 
-    config = json.loads(args.config.read_text())
     rows = []
     for item in final:
         for response in item["responses"]:
