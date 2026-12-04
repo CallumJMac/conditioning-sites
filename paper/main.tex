@@ -134,7 +134,7 @@ Everything else (text, reference, seed, decoding) is identical across the eight 
 The site factorial uses all LibriTTS-R cells and a fixed random 300-item Seed-TTS-eval subset (268 prompt speakers).
 The reference-count study draws $n \in \{1,3\}$ references of 3--9.5\,s per LibriTTS-R speaker (by duration or at random), either concatenated in the prompt or averaged as embeddings.
 Prompts are built at 24\,kHz.
-In total we synthesised 31{,}989 utterances; 25 of 25{,}534 planned pathway utterances failed (all Chatterbox, Table~\ref{tab:failures}) and none in the factorial.
+In total we synthesised 31{,}989 utterances; 25 of the 25{,}534 planned pathway and reference-count utterances (19{,}176 in the six-system pathway study) failed (all Chatterbox, Table~\ref{tab:failures}) and none in the factorial.
 
 \subsection{Metrics and statistics}
 
@@ -333,7 +333,7 @@ We evaluate English only, Seed-TTS-eval with a single seed, and one reference le
 %======================================================================
 
 We intervened on the conditioning routes of zero-shot voice cloning.
-Across six systems, removing the prompt preserves identity best when the speaker embedding also conditions the language model; within CosyVoice, a factorial over prompt and embedding sites shows that identity is split additively across the LM and decoder, that the prompt substitutes for the LM embedding but not the decoder embedding, and that predicted naturalness rises when identity is lost.
+Across six systems, removing the prompt preserves identity best when the speaker embedding also conditions the language model; within CosyVoice, a factorial over prompt and embedding sites shows that identity is split additively across the LM and decoder, that the prompt substitutes for the LM embedding but not the decoder embedding, and that on noisy prompts predicted naturalness rises when identity is lost.
 A listening test agrees that removing the prompt costs perceived identity far more in a decoder-only system than in one whose LM receives the embedding.
 These results give a site-level account of how conditioning works in LM-plus-decoder generators and practical guidance for prompt-free and privacy-sensitive cloning.
 
@@ -411,7 +411,7 @@ off & off & off & 0.142 & 4.359 & 5.4\% & 0.140 & 4.351 & 4.4\% \\
 
 \begin{table}[H]
 \centering
-\caption{Pathway-study utterances synthesised and failed per system. All 6{,}480 factorial utterances succeeded.}
+\caption{Pathway and reference-count utterances synthesised and failed per system. All 6{,}480 factorial utterances succeeded.}
 \label{tab:failures}
 \small
 \input{tables/failures.tex}

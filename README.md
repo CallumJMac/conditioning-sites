@@ -163,11 +163,12 @@ and a sensitivity analysis without that trap (19 listeners); they agree.
   9.5 s that is never a prompt or target (`jobs/heldout_map.json`).
 - Earlier runs built prompts at 16 kHz; all runs here use 24 kHz.
 - UTMOSv2 takes about 25 s per utterance in its single-file mode, so it was
-  dropped from the main runs; it agrees in direction with UTMOS on the earlier
-  LibriTTS-R audio.
+  computed for the LibriTTS-R pathway audio only. There it agrees in direction
+  with UTMOS for CosyVoice, CosyVoice 3 and Chatterbox but not for Qwen3-TTS and
+  XTTS-v2, whose UTMOS changes are small (0.02 or less).
 - 25 of 3,196 Chatterbox utterances failed to synthesise (logged in
   `results/scores/pathway_status.jsonl`); no other system failed.
-  Of the 25,509 synthesised pathway utterances, 9 could not be scored and are
+  Of the 25,509 synthesised pathway and reference-count utterances, 9 could not be scored and are
   marked `SCORING_ERROR` in `results/scores/pathway_scores.csv`: five runaway
   outputs exhausted GPU memory and four were too short for UTMOS.
 
