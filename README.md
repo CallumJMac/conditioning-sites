@@ -13,7 +13,7 @@ remove the prompt, keep the embedding, and measure what is left.
 
 ![Change in speaker similarity and predicted naturalness when the prompt is removed](paper/figures/pathway_headline.png)
 
-- Across six open-weight systems and two test sets (25,509 utterances), speaker
+- Across six open-weight systems and two test sets (19,151 utterances), speaker
   similarity to a held-out recording (SIM-o) changes by +0.02 to -0.11 when the
   embedding also conditions the LM (Qwen3-TTS, CosyVoice-300M) and drops by
   0.18 to 0.24 when it only reaches the decoder (CosyVoice 3, XTTS-v2).
