@@ -140,9 +140,16 @@ A10G-hours (three GPUs, two processes each) and the factorial about 5.5.
 
 `listening_study/` is a static web app (paired CMOS for naturalness, CSMOS for
 speaker match, Huggins-pitch headphone screen, trap trials) with a
-pre-registered analysis script. See `listening_study/DEPLOY.md` to run it
-locally or on Prolific. Results are not yet collected; the paper reports
-automatic metrics only.
+preregistered analysis (<https://osf.io/a6xkm>). See `listening_study/DEPLOY.md`
+to run it locally or on Prolific.
+
+The anonymised results (19 completed Prolific sessions, December 2026) are in
+`results/listening/`, and `python listening_study/paper_analysis.py` reproduces
+Table 3 of the paper. Without the prompt, listeners judge CosyVoice 3 clearly
+less like the speaker and Qwen3-TTS only slightly, and hear no naturalness
+change in either. One preregistered trap conflicted with the naturalness
+instruction, so the paper reports both the preregistered analysis (12 listeners)
+and a sensitivity analysis without that trap (19 listeners); they agree.
 
 ## Known issues and history
 
