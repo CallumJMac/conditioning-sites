@@ -1,0 +1,38 @@
+sessions 38; screened out 19 ({'headphone_check': 14, 'loudspeakers': 3, 'hearing': 2}); completed 19, median 13.4 min (range 8.9 to 19.7)
+
+== preregistered exclusions (both traps): 12 listeners, 176 ratings
+naturalness cosyvoice3 -0.28 [-0.95, +0.39]  p=0.41  Holm p=0.79
+naturalness qwen17     +0.24 [-0.31, +0.78]  p=0.39  Holm p=0.79
+similarity  cosyvoice3 -1.43 [-1.94, -0.91]  p=5.8e-08  Holm p=2.3e-07
+similarity  qwen17     -0.40 [-1.02, +0.23]  p=0.21  Holm p=0.64
+speaker match, Qwen3-TTS minus CosyVoice 3: +0.96 [+0.26, +1.67]  p=0.0072
+cell means (system x test set):
+                                         mean  count
+axis        system     arm                          
+naturalness cosyvoice3 pathway_libritts -0.50     22
+                       pathway_seedtts  -0.09     22
+            qwen17     pathway_libritts  0.91     22
+                       pathway_seedtts  -0.36     22
+similarity  cosyvoice3 pathway_libritts -1.45     22
+                       pathway_seedtts  -1.41     22
+            qwen17     pathway_libritts -0.14     22
+                       pathway_seedtts  -0.68     22
+
+== sensitivity (identical-clip trap only): 19 listeners, 280 ratings
+naturalness cosyvoice3 -0.34 [-0.86, +0.19]  p=0.21  Holm p=0.46
+naturalness qwen17     +0.14 [-0.29, +0.57]  p=0.51  Holm p=0.51
+similarity  cosyvoice3 -1.30 [-1.72, -0.88]  p=1.6e-09  Holm p=6.5e-09
+similarity  qwen17     -0.39 [-0.93, +0.15]  p=0.15  Holm p=0.46
+speaker match, Qwen3-TTS minus CosyVoice 3: +0.87 [+0.27, +1.48]  p=0.0046
+cell means (system x test set):
+                                         mean  count
+axis        system     arm                          
+naturalness cosyvoice3 pathway_libritts -0.34     35
+                       pathway_seedtts  -0.31     35
+            qwen17     pathway_libritts  0.51     35
+                       pathway_seedtts  -0.23     35
+similarity  cosyvoice3 pathway_libritts -1.23     35
+                       pathway_seedtts  -1.37     35
+            qwen17     pathway_libritts -0.06     35
+                       pathway_seedtts  -0.63     35
+

@@ -18,8 +18,16 @@
 \title{Speaker Identity Is Split Across Conditioning Sites:\\
 Prompt and Embedding Pathways in Zero-Shot Voice Cloning}
 
-\author{\name Callum Macpherson \email REPLACE\_WITH\_EMAIL \\
+\author{\name Callum Macpherson \email callumjmac@outlook.com \\
       \addr Independent researcher}
+
+\ifdefined\PREPRINT
+\newcommand{\repourl}{\url{https://github.com/CallumJMac/conditioning-sites}}
+\newcommand{\prereg}{\url{https://osf.io/a6xkm}}
+\else
+\newcommand{\repourl}{[repository link omitted for review]}
+\newcommand{\prereg}{[OSF link omitted for review]}
+\fi
 
 \def\month{MM}
 \def\year{YYYY}
@@ -29,7 +37,7 @@ Prompt and Embedding Pathways in Zero-Shot Voice Cloning}
 \maketitle
 
 \begin{abstract}
-Zero-shot text-to-speech (TTS) systems clone a voice from a few seconds of reference audio, and most of them condition on that reference through two routes at once: an in-context acoustic \emph{prompt} and a global speaker \emph{embedding}. Systems differ in where the embedding enters: some inject it into the autoregressive language model (LM) that generates speech tokens, others only into the acoustic decoder that renders them. We ask what each route and each site carries. First, across six open-weight systems and two test sets (25{,}509 synthesised utterances), we remove the prompt while keeping the embedding and find that identity survives best when the embedding also conditions the LM. Second, in CosyVoice, which injects the same embedding at both sites, a within-model $2{\times}2{\times}2$ factorial (6{,}480 utterances) switches the prompt, the LM embedding and the decoder embedding on and off independently. Without the prompt, the two sites contribute additively to speaker similarity (about 0.10 and 0.19 SIM-o); with the prompt, the LM embedding becomes redundant while the decoder embedding does not, so the prompt can stand in for one site but not the other. Third, prompts carry their recording conditions into the output, and the predicted-naturalness gain from dropping them partly reflects a metric that also rewards generic voices. We release code, job lists and scores.
+Zero-shot text-to-speech (TTS) systems clone a voice from a few seconds of reference audio, and most of them condition on that reference through two routes at once: an in-context acoustic \emph{prompt} and a global speaker \emph{embedding}. Systems differ in where the embedding enters: some inject it into the autoregressive language model (LM) that generates speech tokens, others only into the acoustic decoder that renders them. We ask what each route and each site carries. First, across six open-weight systems and two test sets (25{,}509 synthesised utterances), we remove the prompt while keeping the embedding and find that identity survives best when the embedding also conditions the LM. Second, in CosyVoice, which injects the same embedding at both sites, a within-model $2{\times}2{\times}2$ factorial (6{,}480 utterances) switches the prompt, the LM embedding and the decoder embedding on and off independently. Without the prompt, the two sites contribute additively to speaker similarity (about 0.10 and 0.19 SIM-o); with the prompt, the LM embedding becomes redundant while the decoder embedding does not, so the prompt can stand in for one site but not the other. Third, prompts carry their recording conditions into the output, and the predicted-naturalness gain from dropping them partly reflects a metric that also rewards generic voices. A preregistered paired listening test agrees on identity: listeners hear a large loss of speaker match when the prompt is removed from the decoder-only CosyVoice~3, a small, non-significant one for Qwen3-TTS, whose LM receives the embedding, and no change in naturalness for either. We release code, job lists, scores and listening data.
 \end{abstract}
 
 %======================================================================
@@ -56,6 +64,7 @@ Our contributions are:
   \item \textbf{A within-model causal factorial.} In CosyVoice, which injects one embedding at two sites, we cross prompt $\times$ LM embedding $\times$ decoder embedding. Identity is split additively across the sites, and the prompt substitutes for the embedding at the LM but not at the decoder (Section~\ref{sec:factorial}).
   \item \textbf{What the prompt carries besides identity.} Outputs reproduce the specific prompt recording, so dropping the prompt helps most for noisy prompts; we also show that the naturalness predictor rewards losing identity, which qualifies naturalness gains reported for prompt-free conditioning (Section~\ref{sec:recording}).
   \item \textbf{Reference count.} Three references improve similarity slightly but reliably in either route without changing naturalness, while a prompt-only system degrades (Section~\ref{sec:refcount}).
+  \item \textbf{Human evaluation.} A preregistered paired-comparison listening test confirms the identity pattern for an LM-site and a decoder-only system, and finds none of the naturalness gain the predictor reports (Section~\ref{sec:listening}).
 \end{enumerate}
 
 %======================================================================
@@ -135,6 +144,19 @@ In total we synthesised 31{,}989 utterances; 25 of 25{,}534 planned pathway utte
 \textbf{Naturalness} is predicted with UTMOS~\citep{utmos}; on the earlier confirmatory audio, UTMOSv2~\citep{utmosv2} gives the same direction for every system, and Parakeet-TDT~\citep{parakeet} WER correlates with Whisper WER at Spearman $\rho{=}0.78$.
 Targets and seeds are repeated measures, so speakers are the unit of analysis: we average within speaker and condition, test paired speaker-level differences with Wilcoxon signed-rank tests with Holm correction over all contrasts in a family, and report speaker-level bootstrap 95\% CIs (2{,}000 resamples).
 
+\subsection{Listening test}
+\label{sec:listeningmethod}
+
+We tested whether the metric differences are perceptible, for one LM-site system (Qwen3-TTS 1.7B) and one decoder-only system (CosyVoice~3).
+From the pathway audio we drew 60 pairs at random, 15 per system and test set; each pair is the same sentence synthesised with and without the prompt.
+Listeners compared the two versions on a 7-point scale from $-3$ (A much better) to $+3$ (B much better), for naturalness (CMOS: ``which sounds more natural, like a real person speaking? Ignore background noise and recording quality'') and for speaker match after a reference clip of the speaker (CSMOS: ``which sounds more like the same speaker as the Reference?''), where the reference is a different utterance from the prompt.
+Eight counterbalanced lists each covered every system and test set on both axes, so each listener rated 12--16 pairs once each, plus two trap trials per axis; A/B side, block and trial order were randomised.
+Before rating, listeners answered screening questions, set their volume and passed a Huggins-pitch headphone check~\citep{milne2021headphones} ($\geq$5 of 6 correct).
+Listeners were recruited on Prolific (first language English, no hearing difficulties, approval rate $\geq$95\%, desktop) and paid \pounds 2.00 for a median 13.4 minutes.
+The design, exclusions and analysis were preregistered (\prereg) after a 5-person pilot whose data are not analysed.
+Scores are recoded so that positive means the prompt-free version is preferred.
+For each system and axis we fit a linear mixed model with crossed random intercepts for listener and pair, score $\sim 1 + (1|\text{listener}) + (1|\text{pair})$, whose intercept is the effect of removing the prompt, with Holm correction over the four tests; the system difference on speaker match is exploratory.
+
 %======================================================================
 \section{Results}
 \label{sec:results}
@@ -211,6 +233,40 @@ The naturalness metric needs care, however.
 In the CosyVoice factorial, removing \emph{all} speaker information (prompt and both embeddings) raises predicted naturalness on Seed-TTS-eval from 4.04 to 4.35, and every embedding removal raises it further (Table~\ref{tab:sitesutmos}).
 UTMOS therefore also rewards a generic voice, so naturalness gains that coincide with identity loss should not be read as better cloning; this is a caveat for prompt-free conditioning results reported with automatic naturalness predictors.
 
+\subsection{Listeners confirm the identity pattern, not the naturalness gain}
+\label{sec:listening}
+
+Of 38 people who started the test, 19 were screened out (14 at the headphone check, 3 using loudspeakers, 2 reporting a hearing difficulty) and 19 completed it.
+The preregistered exclusions remove 7 more, all for failing the degraded-clip trap (a telephone-band, bit-crushed copy of a natural clip that should be rated less natural).
+That trap conflicts with our naturalness instruction to ignore recording quality, which a careful listener may follow by rating the two clips the same; the identical-clip trap, which has no such conflict, was failed by nobody more than once.
+We therefore report the preregistered analysis (12 listeners, short of the planned 20) alongside a sensitivity analysis that drops the degraded-clip trap (19 listeners).
+Table~\ref{tab:listening} shows that both give the same answer.
+Without the prompt, listeners judged CosyVoice~3 clearly less like the target speaker ($-1.43$ on the 7-point scale, $p_\text{Holm}{<}10^{-6}$), and Qwen3-TTS only slightly so ($-0.40$, n.s.); the difference between the systems is significant ($0.96$, $p{=}0.007$; sensitivity $0.87$, $p{=}0.005$).
+This mirrors SIM-o on the same 60 pairs ($-0.245$ and $-0.094$) and supports the cross-system claim that an LM-site embedding keeps identity.
+For naturalness, neither system changed perceptibly ($-0.28$ and $+0.24$, both n.s.), whereas UTMOS predicted gains on the same pairs ($+0.08$ and $+0.11$), larger still on the noisy Seed-TTS-eval prompts ($+0.21$ and $+0.19$).
+Listeners thus agree with the speaker-similarity metric but not with the predicted naturalness gain, consistent with the bias of the naturalness predictor shown in Section~\ref{sec:recording}.
+
+\begin{table}[t]
+\centering
+\caption{Listening test: effect of removing the prompt (positive = prompt-free version preferred; 7-point scale, mixed-model estimate with 95\% CI; Holm over the four tests). Automatic metrics are mean differences on the same 60 pairs.}
+\label{tab:listening}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Preregistered} ($n{=}12$)} & \textbf{Sensitivity} ($n{=}19$) & \multicolumn{2}{c}{\textbf{Metric}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+\textbf{Axis} & \textbf{System} & estimate & $p_\text{Holm}$ & estimate & $\Delta$SIM-o & $\Delta$UTMOS \\
+\midrule
+Speaker match & CosyVoice~3 & $-1.43$ [$-1.94$, $-0.91$] & ${<}10^{-6}$ & $-1.30$ [$-1.72$, $-0.88$] & $-0.245$ & \\
+ & Qwen3-TTS 1.7B & $-0.40$ [$-1.02$, $+0.23$] & 0.64 & $-0.39$ [$-0.93$, $+0.15$] & $-0.094$ & \\
+Naturalness & CosyVoice~3 & $-0.28$ [$-0.95$, $+0.39$] & 0.79 & $-0.34$ [$-0.86$, $+0.19$] & & $+0.083$ \\
+ & Qwen3-TTS 1.7B & $+0.24$ [$-0.31$, $+0.78$] & 0.79 & $+0.14$ [$-0.29$, $+0.57$] & & $+0.109$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \subsection{More references help identity, not naturalness}
 \label{sec:refcount}
 
@@ -262,7 +318,7 @@ The finding that prompts reproduce their recording also suggests that cloned aud
 \paragraph{Limitations.}
 The causal factorial covers one model; the cross-system pattern rests on four working systems and system-specific interventions.
 Zeroing an embedding leaves the downstream bias, a standard but not the only possible ablation.
-All effects are measured with automatic metrics; a paired crowdsourced listening test (CMOS/CSMOS) is in preparation, and we show that the naturalness predictor has a known bias towards generic voices.
+The listening test covers two systems and, after the preregistered exclusions, 12 listeners rather than the planned 20: one trap conflicted with the naturalness instruction, so we also report the 19-listener analysis, and we inspected the data to diagnose this before deciding to stop recruiting. The headphone check's target tone never fell in its third interval, a stimulus-generation quirk that makes the check slightly easier to pass by guessing. All other effects are measured with automatic metrics, and we show that the naturalness predictor is biased towards generic voices.
 We evaluate English only, Seed-TTS-eval with a single seed, and one reference length in the pathway study.
 
 %======================================================================
@@ -278,10 +334,11 @@ This work analyses existing open voice-cloning models and releases no new clonin
 All voices come from public, consented corpora (LibriVox readers via LibriTTS-R, and Common Voice contributors); no private voices are cloned.
 The results have a defensive use: they identify speaker embeddings as identity-bearing data and show that cloned audio carries traces of its source recording.
 Generated samples are released for research only, labelled as synthetic, and XTTS-v2 and F5-TTS outputs carry their non-commercial licences.
+The listening test involved anonymous adult volunteers on Prolific who gave informed consent, could withdraw at any time and rated audio only; no institutional review board is available to an independent researcher, so the study was assessed against standard minimal-risk criteria (self-assessment in the repository). Main-study participants were paid about \pounds 9 per hour; pilot participants were underpaid relative to the pilot's actual length (about \pounds 5.50 per hour), and screened-out participants were not paid. Released listening data contain no Prolific identifiers.
 A generative AI coding assistant was used for experiment scripting and manuscript preparation; all results, analyses and claims were verified by the author.
 
 \section*{Reproducibility Statement}
-Code, job lists (every utterance's system, condition, reference, target and seed), per-utterance scores, analysis scripts and figure scripts are released at REPLACE\_WITH\_REPOSITORY\_URL (omitted for review). All systems and evaluators are public; Table~\ref{tab:systems} lists licences.
+Code, job lists (every utterance's system, condition, reference, target and seed), per-utterance scores, analysis scripts and figure scripts are released at \repourl, together with the anonymised listening-test data and the preregistration (\prereg). All systems and evaluators are public; Table~\ref{tab:systems} lists licences.
 
 \bibliography{refs}
 \bibliographystyle{tmlr}
